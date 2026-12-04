@@ -8,7 +8,8 @@ FROM busybox:1.35-musl
 ADD https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip /tmp/xray.zip
 ADD https://curl.se/ca/cacert.pem /etc/ssl/certs/ca-certificates.crt
 COPY entrypoint.sh /entrypoint.sh
-RUN unzip -o -q /tmp/xray.zip -d /tmp/xray \
+RUN mkdir -p /usr/local/bin \
+ && unzip -o -q /tmp/xray.zip -d /tmp/xray \
  && cp /tmp/xray/xray /usr/local/bin/xray \
  && chmod +x /usr/local/bin/xray /entrypoint.sh \
  && rm -rf /tmp/xray.zip /tmp/xray
