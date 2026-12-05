@@ -14,4 +14,6 @@ jobs:
         with:
           context: .
           push: true
-          tags: coucouking/crane-ug-xray:latest
+          tags: |
+            coucouking/crane-ug-xray:latest
+            coucouking/crane-ug-xray:r${{ github.run_number }}
