@@ -1,5 +1,7 @@
 #!/bin/sh
-# Generates /etc/xray/config.json from $UUID at container start, then runs xray.
+# Generates $CONFIG_DIR/config.json from $UUID at container start, then runs xray.
+# Config lives in /tmp (writable for any user) so the container also starts
+# when the platform runs it as non-root or with a read-only root filesystem.
 set -eu
 
 UUID="${UUID:-}"
@@ -8,8 +10,9 @@ if [ -z "$UUID" ]; then
   echo "UUID env not set, generated: $UUID" >&2
 fi
 
-mkdir -p /etc/xray
-cat > /etc/xray/config.json <<EOF
+CONFIG_DIR="${XRAY_CONFIG_DIR:-/tmp/xray}"
+mkdir -p "$CONFIG_DIR"
+cat > "$CONFIG_DIR/config.json" <<EOF
 {
   "log": {"loglevel": "warning"},
   "inbounds": [
@@ -30,4 +33,5 @@ cat > /etc/xray/config.json <<EOF
 }
 EOF
 
-exec /usr/local/bin/xray -config /etc/xray/config.json
+echo "starting xray on :8080, ws /tk-rail" >&2
+exec /usr/local/bin/xray -config "$CONFIG_DIR/config.json"
