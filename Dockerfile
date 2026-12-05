@@ -12,6 +12,7 @@ RUN mkdir -p /usr/local/bin \
  && unzip -o -q /tmp/xray.zip -d /tmp/xray \
  && cp /tmp/xray/xray /usr/local/bin/xray \
  && chmod +x /usr/local/bin/xray /entrypoint.sh \
- && rm -rf /tmp/xray.zip /tmp/xray
+ && rm -rf /tmp/xray.zip /tmp/xray \
+ && mkdir -p /tmp/xray && chmod 777 /tmp/xray
 EXPOSE 8080
 ENTRYPOINT ["/bin/sh", "/entrypoint.sh"]
